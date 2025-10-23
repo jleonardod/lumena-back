@@ -1,0 +1,26 @@
+default: &default
+  adapter: mysql2
+  encoding: utf8
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: admin
+  password: <%= ENV.fetch("DB_PASSWORD", "Lupe241020") %>
+  host: "test-db.cuxyckg6s2ei.us-east-1.rds.amazonaws.com"
+  port: 3306
+  ssl_mode: DISABLED
+
+development:
+  <<: *default
+  database: lumena
+  username: admin
+  password: Lupe241020
+  host: test-db.cuxyckg6s2ei.us-east-1.rds.amazonaws.com
+  port: 3306
+  sslca: C:/certs/rds-global-bundle.pem
+  sslverify: true
+
+production:
+  <<: *default
+  database: lumena
+  username: admin
+  password: <%= ENV.fetch("DB_PASSWORD", "Lupe241020") %>
+  ssl_mode: DISABLED
